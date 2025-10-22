@@ -1,0 +1,98 @@
+/* ===== layout ===== */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; }
+
+.shell { min-height: 100%; display: grid; grid-template-rows: 56px 1fr; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; background: #111; color: #fff; border-bottom: 1px solid #222;
+}
+.brand { font-size: 18px; margin: 0; }
+.nav a { color: #fff; text-decoration: none; font-weight: 600; }
+.nav a:hover { text-decoration: underline; }
+
+/* center the main card */
+.main {
+  min-height: calc(100vh - 56px);
+  display: grid;
+  place-items: center;
+  padding: clamp(32px, 4vw, 72px);
+  background: #f8fafc;
+}
+
+/* ===== card & content sizing ===== */
+.card {
+  border: 3px solid #3b82f6;
+  border-radius: 14px;
+  padding: clamp(28px, 3vw, 56px);
+  background: #fff;
+  width: min(96vw, 1400px);        /* grows nicely on large screens */
+  box-shadow: 0 12px 40px rgba(2, 6, 23, 0.08);
+}
+
+.sectionTitle {
+  margin: 0 0 clamp(16px, 2vw, 28px);
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* ===== BIG, RESPONSIVE LOGO ROW ===== */
+/* Use flex so tiles can wrap and stay centered on huge screens */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2vw, 32px);
+  align-items: center;
+  justify-content: center;          /* center row */
+  padding-bottom: 6px;
+}
+
+/* Bigger tiles that scale with viewport */
+.logoBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 1.5vw, 20px);
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  background: #fff;
+  text-decoration: none;
+  transition: transform .08s ease, box-shadow .08s ease, border-color .08s ease;
+  min-width: clamp(120px, 12vw, 220px);   /* tile width grows on big screens */
+  min-height: clamp(72px, 8vw, 140px);    /* tile height grows on big screens */
+}
+.logoBtn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 3px 14px rgba(0,0,0,.10);
+  border-color: #94a3b8;
+}
+
+/* selected state */
+.logoBtn.active {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 clamp(4px, .6vw, 8px) rgba(59,130,246,.25);
+}
+
+/* LOGO IMAGE scales with viewport but capped to stay crisp */
+.logoImg {
+  display: block;
+  height: clamp(56px, 8vw, 120px);   /* <= THIS makes logos big on large screens */
+  width: auto;
+  object-fit: contain;
+}
+
+/* selection line bigger & centered */
+.selection {
+  text-align: center;
+  margin-top: clamp(20px, 2.2vw, 36px);
+  color: #0f172a;
+  font-size: clamp(18px, 1.6vw, 28px);
+}
+.selection strong { font-weight: 800; }
+
+/* Optional: tighten spacing on very small screens */
+@media (max-width: 420px) {
+  .logoBtn { min-width: 44%; } /* two per row */
+}
